@@ -24,7 +24,20 @@ export default function AuthLayout({ children }) {
           </p>
         </div>
 
-        <p className="relative text-sm text-slate-400">© {new Date().getFullYear()} Material Management</p>
+        <div className="relative space-y-1 text-sm text-slate-400">
+          <p>© {new Date().getFullYear()} Material Management</p>
+          <p className="text-xs text-slate-500">
+            <a
+              href="https://www.flaticon.com/free-icons/inventory"
+              title="inventory icons"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-300 hover:underline"
+            >
+              Inventory icons created by Magnific - Flaticon
+            </a>
+          </p>
+        </div>
       </aside>
 
       <main className="flex flex-1 items-center justify-center bg-slate-100 px-5 py-12">

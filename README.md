@@ -6,7 +6,7 @@ React 19 + Vite + Tailwind CSS v4 dashboard for the Material IN / OUT register.
 
 | Role | How to get in | Can do |
 |---|---|---|
-| Viewer | "Continue as viewer" on `/login`, no password | View, search, filter, sort, paginate, export CSV |
+| Viewer | "Continue as viewer" on `/login`, no password | View, search, filter, sort, paginate, export to Excel (.xlsx) |
 | Admin | `/admin/login` with the backend's `ADMIN_USERNAME` / password | Everything a viewer can, plus add, edit and delete records |
 
 The admin session is the backend's HttpOnly cookie. The UI hides the write controls for viewers, but the backend is what enforces it: every write without a valid admin cookie gets a 401.
@@ -34,5 +34,9 @@ src/
   pages/        LoginPage (choose role), AdminLoginPage, DashboardPage
   components/   Sidebar, Header, StatCards, Toolbar, FilterPopover, SpreadsheetGrid, Pagination,
                 RecordModal (add/edit), ConfirmDialog (delete), Modal
-  utils/        date/qty formatting, client validation, CSV export
+  utils/        date/qty formatting, client validation, Excel (.xlsx) export
 ```
+
+## Credits
+
+App icon (`public/inventory.png`): [Inventory icons created by Magnific - Flaticon](https://www.flaticon.com/free-icons/inventory), used under the Flaticon free licence, which requires this attribution.

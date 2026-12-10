@@ -16,7 +16,7 @@ import useMaterials from "../hooks/useMaterials";
 import useStats from "../hooks/useStats";
 import { createMaterial, deleteMaterial, fetchAllMaterials, updateMaterial } from "../api/materials";
 import { getErrorMessage, getFieldErrors } from "../api/client";
-import { downloadRecordsCsv } from "../utils/csv";
+import { downloadRecordsXlsx } from "../utils/excel";
 
 const SEARCH_DELAY_MS = 350;
 const PAGE_SIZE = 10;
@@ -122,7 +122,7 @@ export default function DashboardPage() {
       const rows = await fetchAllMaterials({ search, type, from, to, sortBy, order });
       if (rows.length === 0) toast("No records to export");
       else {
-        downloadRecordsCsv(rows);
+        await downloadRecordsXlsx(rows, { search, type, from, to });
         toast.success(`Exported ${rows.length} record${rows.length === 1 ? "" : "s"}`);
       }
     } catch (err) {
