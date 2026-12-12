@@ -20,9 +20,14 @@ npm run dev        # http://localhost:5173, backend must run on :5000
 
 In development, `/api` is proxied to `API_PROXY_TARGET` (default `http://localhost:5000`), so the browser sees a single origin. That origin matches the backend's `FRONTEND_ORIGIN=http://localhost:5173`.
 
-## Production
+## Production (Netlify + Render)
 
-`npm run build` writes `dist/`. Either serve `dist/` and the API from one origin behind a reverse proxy, or set `VITE_API_URL` to the API URL at build time and add the frontend origin to the backend's `FRONTEND_ORIGIN`. See `.env.example`.
+`netlify.toml` builds the app and forwards `/api/*` to the Render backend, so the browser only talks to the Netlify site and the admin cookie is first-party. It also sends every other path to `index.html` so routes like `/login` work on refresh.
+
+- Netlify: no environment variables needed. Do **not** set `VITE_API_URL`.
+- Render (backend): `NODE_ENV=production`, `FRONTEND_ORIGIN=https://<your-site>.netlify.app` (no trailing slash), `COOKIE_SAMESITE=lax`, a MongoDB Atlas `MONGODB_URI`.
+- If the backend URL changes, update the `to =` line in `netlify.toml`.
+- Render's free plan sleeps after inactivity; the first request can take up to a minute while it wakes.
 
 ## Structure
 
