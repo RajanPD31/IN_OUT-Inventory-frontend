@@ -3,8 +3,13 @@ import toast from "react-hot-toast";
 
 export const AUTH_EXPIRED_EVENT = "auth:expired";
 
+// Always call the API on this site's own origin: Vite proxies /api in
+// development and netlify.toml proxies it in production. Calling the backend
+// on another domain would make the admin cookie cross-site, which browsers
+// do not send, so every write would fail with 401. VITE_API_URL is therefore
+// deliberately not used.
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "",
+  baseURL: "",
   withCredentials: true,
   timeout: 15000,
   headers: {

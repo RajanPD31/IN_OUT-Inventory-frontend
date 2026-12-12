@@ -24,7 +24,7 @@ In development, `/api` is proxied to `API_PROXY_TARGET` (default `http://localho
 
 `netlify.toml` builds the app and forwards `/api/*` to the Render backend, so the browser only talks to the Netlify site and the admin cookie is first-party. It also sends every other path to `index.html` so routes like `/login` work on refresh.
 
-- Netlify: no environment variables needed. Do **not** set `VITE_API_URL`.
+- Netlify: no environment variables needed. The app always calls `/api` on its own origin (a `VITE_API_URL` variable is ignored), because a cross-site API would make the admin cookie cross-site and browsers would drop it.
 - Render (backend): `NODE_ENV=production`, `FRONTEND_ORIGIN=https://<your-site>.netlify.app` (no trailing slash), `COOKIE_SAMESITE=lax`, a MongoDB Atlas `MONGODB_URI`.
 - If the backend URL changes, update the `to =` line in `netlify.toml`.
 - Render's free plan sleeps after inactivity; the first request can take up to a minute while it wakes.
