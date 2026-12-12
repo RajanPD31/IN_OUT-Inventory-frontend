@@ -4,6 +4,13 @@
   command = "npm run build"
   publish = "dist"
 
+# VITE_API_URL is still set on the project but the app no longer reads it.
+# Its value (the public backend URL) appears in the /api proxy rules below,
+# so Netlify's secret scanner would otherwise fail every build. The URL is
+# not a secret, so skip just this key; all other variables are still scanned.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "VITE_API_URL"
+
 # Forward API calls to the Render backend. The browser only ever talks to
 # this Netlify site, so the admin cookie is first-party (works in Safari/iOS
 # too) and no VITE_API_URL is needed. Keep VITE_API_URL unset on Netlify.
