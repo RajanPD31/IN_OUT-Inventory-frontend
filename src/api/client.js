@@ -1,4 +1,5 @@
 import axios from "axios";
+import toast from "react-hot-toast";
 
 export const AUTH_EXPIRED_EVENT = "auth:expired";
 
@@ -12,15 +13,35 @@ const api = axios.create({
   },
 });
 
-// A 401 from a write means the admin session ended (expired, password
-// rotated, cookie cleared). Auth endpoints handle their own 401s.
+// "Retry-After" is in seconds; turn it into a short human phrase.
+const retryPhrase = (headerValue) => {
+  const seconds = Number(headerValue);
+  if (!Number.isFinite(seconds) || seconds <= 0) return "in a few minutes";
+  if (seconds < 60) return `in ${Math.ceil(seconds)} seconds`;
+  const minutes = Math.ceil(seconds / 60);
+  return `in ${minutes} minute${minutes === 1 ? "" : "s"}`;
+};
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     const url = error.config?.url ?? "";
-    if (error.response?.status === 401 && !url.includes("/api/auth/")) {
+    const status = error.response?.status;
+
+    // A 401 from a write means the admin session ended (expired, password
+    // rotated, cookie cleared). Auth endpoints handle their own 401s.
+    if (status === 401 && !url.includes("/api/auth/")) {
       window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
     }
+
+    // Rate limited: one shared toast, however many requests were refused.
+    if (status === 429 && !url.includes("/api/auth/login")) {
+      toast.error(`Too many requests to the server. Please try again ${retryPhrase(error.response.headers?.["retry-after"])}.`, {
+        id: "rate-limited",
+        duration: 6000,
+      });
+    }
+
     return Promise.reject(error);
   }
 );

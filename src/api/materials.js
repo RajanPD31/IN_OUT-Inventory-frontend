@@ -10,6 +10,12 @@ export const listMaterials = async (params, signal) => {
   return data;
 };
 
+// Counts and qty totals per IN/OUT, plus rows dated `today` (local date).
+export const getMaterialStats = async (today) => {
+  const { data } = await api.get("/api/materials/stats", { params: { today } });
+  return data.data;
+};
+
 export const createMaterial = async (record) => {
   const { data } = await api.post("/api/materials", record);
   return data;

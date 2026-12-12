@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
-import { AUTH_EXPIRED_EVENT } from "../api/client";
+import { AUTH_EXPIRED_EVENT, getErrorMessage } from "../api/client";
 import { fetchSession, loginAdmin, logoutAdmin } from "../api/auth";
 import { AuthContext } from "./authContext";
 
@@ -30,8 +30,13 @@ export default function AuthProvider({ children }) {
         if (!active) return;
         setSession({ status: "ready", role: "admin", user: data.user, expiresAt: data.expiresAt });
       })
-      .catch(() => {
+      .catch((error) => {
         if (!active) return;
+        // 401 just means "not signed in". Anything else (server down, rate
+        // limited) means we could not tell, so say so instead of failing silently.
+        if (error.response?.status !== 401) {
+          toast.error(`Could not check your admin session: ${getErrorMessage(error)}`, { id: "session-check" });
+        }
         setSession(sessionStorage.getItem(VIEWER_KEY) === "1" ? viewerState() : guestState());
       });
 
