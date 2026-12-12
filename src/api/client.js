@@ -36,7 +36,7 @@ api.interceptors.response.use(
     // A 401 from a write means the admin session ended (expired, password
     // rotated, cookie cleared). Auth endpoints handle their own 401s.
     if (status === 401 && !url.includes("/api/auth/")) {
-      window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
+      window.dispatchEvent(new CustomEvent(AUTH_EXPIRED_EVENT, { detail: error.response.data?.message }));
     }
 
     // Rate limited: one shared toast, however many requests were refused.

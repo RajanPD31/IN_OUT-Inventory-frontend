@@ -8,6 +8,10 @@ import { AuthContext } from "./authContext";
 // Viewer access needs no login; remember the choice for this browser tab.
 const VIEWER_KEY = "mm.viewer";
 const MAX_TIMEOUT_MS = 2 ** 31 - 1;
+// How often an admin tab re-checks its session, so it notices quickly when
+// the same admin account logs in on another device.
+const SESSION_CHECK_MS = 30_000;
+const DEFAULT_EXPIRED_MESSAGE = "Your admin session has ended. Please log in again.";
 
 const viewerState = () => ({
   status: "ready",
@@ -45,19 +49,54 @@ export default function AuthProvider({ children }) {
     };
   }, []);
 
-  const expireAdmin = useCallback(() => {
+  // `reason` is the server's message when there is one (e.g. "signed in on
+  // another device"); a timer or event without one gets the default text.
+  const expireAdmin = useCallback((reason) => {
+    const message = typeof reason === "string" && reason ? reason : DEFAULT_EXPIRED_MESSAGE;
     setSession((current) => {
       if (current.role !== "admin") return current;
-      toast.error("Your admin session has ended. Please log in again.", { id: "session-expired" });
+      toast.error(message, { id: "session-expired", duration: 6000 });
       return guestState();
     });
   }, []);
 
   // The API reports a 401 on a write: the session is gone.
   useEffect(() => {
-    window.addEventListener(AUTH_EXPIRED_EVENT, expireAdmin);
-    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, expireAdmin);
+    const onExpired = (event) => expireAdmin(event.detail);
+    window.addEventListener(AUTH_EXPIRED_EVENT, onExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, onExpired);
   }, [expireAdmin]);
+
+  // While signed in as admin, re-check the session every 30 s and whenever
+  // the tab comes back into view. A login on another device makes /me
+  // return 401, and this tab then signs out with the server's message.
+  useEffect(() => {
+    if (session.role !== "admin") return undefined;
+
+    let checking = false;
+    const check = async () => {
+      if (checking || document.visibilityState === "hidden") return;
+      checking = true;
+      try {
+        await fetchSession();
+      } catch (error) {
+        // Only a definite 401 ends the session; network blips are ignored.
+        if (error.response?.status === 401) expireAdmin(error.response.data?.message);
+      } finally {
+        checking = false;
+      }
+    };
+    const onVisible = () => document.visibilityState === "visible" && check();
+
+    const timer = setInterval(check, SESSION_CHECK_MS);
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", check);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", check);
+    };
+  }, [session.role, expireAdmin]);
 
   // Log out in the UI as soon as the token expires, not on the next write.
   useEffect(() => {
