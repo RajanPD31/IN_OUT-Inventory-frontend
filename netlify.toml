@@ -9,7 +9,7 @@
 # too) and no VITE_API_URL is needed. Keep VITE_API_URL unset on Netlify.
 [[redirects]]
   from = "/api/*"
-  to = "https://in-out-inventory-backend-5.onrender.com/api/:splat"
+  to = "https://in-out-inventory-backend-1.onrender.com/api/:splat"
   status = 200
   force = true
 
