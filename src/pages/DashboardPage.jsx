@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import Toolbar from "../components/Toolbar";
-import SpreadsheetGrid from "../components/SpreadsheetGrid";
+import MaterialTable from "../components/MaterialTable";
 import StatCards from "../components/StatCards";
 import Pagination from "../components/Pagination";
 import RecordModal from "../components/RecordModal";
@@ -174,7 +174,7 @@ export default function DashboardPage() {
               exporting={exporting}
             />
 
-            <SpreadsheetGrid
+            <MaterialTable
               records={records}
               loading={loading}
               error={error}
@@ -188,8 +188,7 @@ export default function DashboardPage() {
               hasFilters={hasFilters}
               activeType={query.type}
               onSelectType={selectType}
-              total={pagination?.total}
-              onAdd={() => setEditing("new")}
+              stats={stats}
             />
 
             {pagination && (

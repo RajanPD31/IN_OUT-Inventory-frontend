@@ -13,13 +13,6 @@
   --color-brand-500: #2f7bf5;
   --color-brand-600: #1f6feb;
   --color-brand-700: #1859c9;
-
-  /* Spreadsheet accent (Excel-style green) */
-  --color-excel-50: #e9f5ee;
-  --color-excel-100: #cfe8d9;
-  --color-excel-600: #217346;
-  --color-excel-700: #185c37;
-  --color-excel-800: #124a2c;
 }
 
 @layer base {

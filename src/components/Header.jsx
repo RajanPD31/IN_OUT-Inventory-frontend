@@ -18,7 +18,7 @@ export default function Header({ onMenu, isAdmin }) {
         {/* Icon tile */}
         <div className="relative hidden size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 via-brand-600 to-navy-800 text-white shadow-lg shadow-brand-600/25 sm:flex">
           <LayoutDashboard className="size-7" />
-          <span className="absolute -bottom-1 -right-1 flex size-5 items-center justify-center rounded-full bg-excel-600 ring-2 ring-slate-100">
+          <span className="absolute -bottom-1 -right-1 flex size-5 items-center justify-center rounded-full bg-emerald-500 ring-2 ring-slate-100">
             <span className="size-1.5 rounded-full bg-white" />
           </span>
         </div>

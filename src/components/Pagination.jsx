@@ -14,7 +14,7 @@ const pageList = (current, total) => {
 };
 
 const iconButton =
-  "flex size-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-white hover:text-excel-700 hover:shadow-sm disabled:pointer-events-none disabled:text-slate-300";
+  "flex size-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-white hover:text-brand-700 hover:shadow-sm disabled:pointer-events-none disabled:text-slate-300";
 
 export default function Pagination({ pagination, onPage }) {
   const { page, limit, total, totalPages } = pagination;
@@ -29,14 +29,14 @@ export default function Pagination({ pagination, onPage }) {
   return (
     <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-gradient-to-r from-slate-50 to-white px-4 py-3.5 md:flex-row md:items-center md:justify-between">
       <div className="flex items-center gap-3.5">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-excel-50 text-excel-700 ring-1 ring-excel-100">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
           <Rows3 className="size-5" />
         </span>
 
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[15px] text-slate-600">
             Showing
-            <span className="rounded-md bg-excel-600 px-2 py-0.5 text-sm font-semibold tabular-nums text-white shadow-sm">
+            <span className="rounded-md bg-brand-600 px-2 py-0.5 text-sm font-semibold tabular-nums text-white shadow-sm">
               {from}–{to}
             </span>
             of
@@ -47,7 +47,7 @@ export default function Pagination({ pagination, onPage }) {
           <div className="mt-2 flex items-center gap-2.5">
             <div className="relative h-1.5 w-40 overflow-hidden rounded-full bg-slate-200 sm:w-52" aria-hidden="true">
               <div
-                className="absolute inset-y-0 rounded-full bg-gradient-to-r from-excel-600 to-emerald-400 transition-all duration-300"
+                className="absolute inset-y-0 rounded-full bg-gradient-to-r from-brand-600 to-sky-400 transition-all duration-300"
                 style={{ left: `${offset}%`, width: `${width}%` }}
               />
             </div>
@@ -79,8 +79,8 @@ export default function Pagination({ pagination, onPage }) {
               aria-current={item === page ? "page" : undefined}
               className={`h-9 min-w-9 rounded-lg px-2.5 text-sm font-semibold tabular-nums transition ${
                 item === page
-                  ? "bg-gradient-to-b from-excel-600 to-excel-700 text-white shadow-md shadow-excel-600/30"
-                  : "text-slate-600 hover:bg-white hover:text-excel-700 hover:shadow-sm"
+                  ? "bg-gradient-to-b from-brand-600 to-brand-700 text-white shadow-md shadow-brand-600/30"
+                  : "text-slate-600 hover:bg-white hover:text-brand-700 hover:shadow-sm"
               }`}
             >
               {item}

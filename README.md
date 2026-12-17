@@ -37,7 +37,7 @@ src/
   context/      AuthProvider: admin / viewer / guest session
   hooks/        useAuth, useMaterials (paged list), useStats (summary counts), useClock
   pages/        LoginPage (choose role), AdminLoginPage, DashboardPage
-  components/   Sidebar, Header, StatCards, Toolbar, FilterPopover, SpreadsheetGrid, Pagination,
+  components/   Sidebar, Header, StatCards, Toolbar, FilterPopover, MaterialTable, Pagination,
                 RecordModal (add/edit), ConfirmDialog (delete), Modal
   utils/        date/qty formatting, client validation, Excel (.xlsx) export
 ```
