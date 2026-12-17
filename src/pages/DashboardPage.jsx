@@ -186,9 +186,6 @@ export default function DashboardPage() {
               onDelete={setDeleting}
               onRetry={reloadRecords}
               hasFilters={hasFilters}
-              activeType={query.type}
-              onSelectType={selectType}
-              stats={stats}
             />
 
             {pagination && (
