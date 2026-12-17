@@ -78,7 +78,11 @@ export default function AuthProvider({ children }) {
       if (checking || document.visibilityState === "hidden") return;
       checking = true;
       try {
-        await fetchSession();
+        // The backend may have renewed the session; keep the expiry timer in step.
+        const data = await fetchSession();
+        setSession((current) =>
+          current.role === "admin" && current.expiresAt !== data.expiresAt ? { ...current, expiresAt: data.expiresAt } : current
+        );
       } catch (error) {
         // Only a definite 401 ends the session; network blips are ignored.
         if (error.response?.status === 401) expireAdmin(error.response.data?.message);
