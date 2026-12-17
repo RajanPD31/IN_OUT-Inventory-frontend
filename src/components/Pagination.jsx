@@ -13,8 +13,13 @@ const pageList = (current, total) => {
   return result;
 };
 
+// Every button has its own white, bordered box so it stands out from the
+// background; disabled arrows stay visible but clearly greyed out.
 const iconButton =
-  "flex size-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-white hover:text-brand-700 hover:shadow-sm disabled:pointer-events-none disabled:text-slate-300";
+  "flex size-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 shadow-sm transition " +
+  "hover:border-brand-500 hover:bg-brand-50 hover:text-brand-700 " +
+  "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-100 " +
+  "disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none";
 
 export default function Pagination({ pagination, onPage }) {
   const { page, limit, total, totalPages } = pagination;
@@ -58,7 +63,7 @@ export default function Pagination({ pagination, onPage }) {
         </div>
       </div>
 
-      <nav className="flex items-center gap-1 self-start rounded-xl bg-slate-100 p-1 ring-1 ring-slate-200 md:self-auto" aria-label="Pagination">
+      <nav className="flex flex-wrap items-center gap-1.5 self-start md:self-auto" aria-label="Pagination">
         <button type="button" className={iconButton} disabled={page <= 1} onClick={() => onPage(1)} aria-label="First page" title="First page">
           <ChevronsLeft className="size-4.5" />
         </button>
@@ -77,10 +82,10 @@ export default function Pagination({ pagination, onPage }) {
               type="button"
               onClick={() => onPage(item)}
               aria-current={item === page ? "page" : undefined}
-              className={`h-9 min-w-9 rounded-lg px-2.5 text-sm font-semibold tabular-nums transition ${
+              className={`h-9 min-w-9 rounded-lg border px-2.5 text-sm font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-100 ${
                 item === page
-                  ? "bg-gradient-to-b from-brand-600 to-brand-700 text-white shadow-md shadow-brand-600/30"
-                  : "text-slate-600 hover:bg-white hover:text-brand-700 hover:shadow-sm"
+                  ? "border-brand-600 bg-brand-600 text-white shadow-md shadow-brand-600/30"
+                  : "border-slate-300 bg-white text-slate-700 shadow-sm hover:border-brand-500 hover:bg-brand-50 hover:text-brand-700"
               }`}
             >
               {item}
