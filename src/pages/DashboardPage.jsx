@@ -2,11 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
-import Sidebar from "../components/Sidebar";
-import Header from "../components/Header";
+import TopNav from "../components/TopNav";
 import Toolbar from "../components/Toolbar";
 import MaterialTable from "../components/MaterialTable";
-import StatCards from "../components/StatCards";
 import Pagination from "../components/Pagination";
 import RecordModal from "../components/RecordModal";
 import ConfirmDeleteDialog from "../components/ConfirmDialog";
@@ -23,9 +21,8 @@ const PAGE_SIZE = 10;
 
 export default function DashboardPage() {
   const navigate = useNavigate();
-  const { isAdmin, signOut } = useAuth();
+  const { isAdmin, user, signOut } = useAuth();
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchInput, setSearchInput] = useState("");
   const [query, setQuery] = useState({ page: 1, limit: PAGE_SIZE, search: "", ...DEFAULT_FILTERS });
   const [editing, setEditing] = useState(null); // null | "new" | record
@@ -147,58 +144,48 @@ export default function DashboardPage() {
   const closeDelete = useCallback(() => setDeleting(null), []);
 
   return (
-    <div className="flex h-full">
-      <Sidebar
-        open={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
+    <div className="min-h-full bg-slate-100">
+      <TopNav
+        stats={stats}
+        statsLoading={statsLoading}
+        activeType={query.type}
+        onSelectType={selectType}
         isAdmin={isAdmin}
+        user={user}
         onLogout={handleLogout}
         onAdminLogin={goToAdminLogin}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
-        <Header onMenu={() => setSidebarOpen(true)} isAdmin={isAdmin} />
+      <main className="mx-auto max-w-[1600px] px-4 py-5 sm:px-6 sm:py-6">
+        <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <Toolbar
+            isAdmin={isAdmin}
+            search={searchInput}
+            onSearch={setSearchInput}
+            filters={filters}
+            onFilters={(next) => setQuery((q) => ({ ...q, ...next, page: 1 }))}
+            onAdd={() => setEditing("new")}
+            onExport={handleExport}
+            exporting={exporting}
+          />
 
-        <main className="flex-1 space-y-5 px-4 pb-6 sm:px-6">
-          <StatCards stats={stats} loading={statsLoading} activeType={query.type} onSelectType={selectType} />
+          <MaterialTable
+            records={records}
+            loading={loading}
+            error={error}
+            isAdmin={isAdmin}
+            startIndex={(query.page - 1) * query.limit}
+            sort={{ sortBy: query.sortBy, order: query.order }}
+            onSort={handleSort}
+            onEdit={setEditing}
+            onDelete={setDeleting}
+            onRetry={reloadRecords}
+            hasFilters={hasFilters}
+          />
 
-          <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-            <Toolbar
-              isAdmin={isAdmin}
-              search={searchInput}
-              onSearch={setSearchInput}
-              filters={filters}
-              onFilters={(next) => setQuery((q) => ({ ...q, ...next, page: 1 }))}
-              onAdd={() => setEditing("new")}
-              onExport={handleExport}
-              exporting={exporting}
-            />
-
-            <MaterialTable
-              records={records}
-              loading={loading}
-              error={error}
-              isAdmin={isAdmin}
-              startIndex={(query.page - 1) * query.limit}
-              sort={{ sortBy: query.sortBy, order: query.order }}
-              onSort={handleSort}
-              onEdit={setEditing}
-              onDelete={setDeleting}
-              onRetry={reloadRecords}
-              hasFilters={hasFilters}
-            />
-
-            {pagination && (
-              <div>
-                <Pagination
-                  pagination={pagination}
-                  onPage={(page) => setQuery((q) => ({ ...q, page }))}
-                />
-              </div>
-            )}
-          </section>
-        </main>
-      </div>
+          {pagination && <Pagination pagination={pagination} onPage={(page) => setQuery((q) => ({ ...q, page }))} />}
+        </section>
+      </main>
 
       {activeEditor && (
         <RecordModal
